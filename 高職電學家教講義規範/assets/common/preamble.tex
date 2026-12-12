@@ -1,0 +1,154 @@
+% 高職電子學超級講義 — 版型（仿「功與能」講義：外框重點、標楷體、螢光筆、例題/類題留白、綜合練習、問題解析）
+\documentclass[12pt,a4paper]{article}
+\usepackage[a4paper,left=2.1cm,right=2.1cm,top=2.0cm,bottom=2.1cm,footskip=1.0cm]{geometry}
+\usepackage{amsmath}
+\usepackage{xcolor}
+\usepackage{unicode-math}
+\usepackage{xeCJK}
+\setmainfont{TeX Gyre Termes}
+\setmathfont{TeX Gyre Termes Math}
+\setCJKmainfont[AutoFakeBold=1.9,AutoFakeSlant=.2]{AR PL UKai TW}
+\newCJKfontfamily\mingfont[AutoFakeBold=2.2]{Noto Serif CJK TC}
+\newCJKfontfamily\heifont[BoldFont={Noto Sans CJK TC Bold}]{Noto Sans CJK TC}
+\newCJKfontfamily\handcjk[BoldFont={LXGW WenKai Bold}]{LXGW WenKai}
+\xeCJKsetup{CJKmath=true,PunctStyle=plain}
+\xeCJKDeclareCharClass{CJK}{"2460 -> "24FF, "25A0 -> "25FF, "203B}
+\usepackage{graphicx,array,booktabs,multirow,enumitem,calc}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,patterns}
+\usepackage[siunitx,americanresistors,americaninductors]{circuitikz}
+\usepackage[most]{tcolorbox}
+\usepackage{fancyhdr}
+\raggedbottom
+
+\ctikzset{bipoles/length=0.95cm,resistors/zigs=4}
+\tikzset{every picture/.append style={line width=0.5pt}}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\linespread{1.18}
+\pagestyle{fancy}\fancyhf{}\renewcommand{\headrulewidth}{0pt}
+\newcommand{\edition}{}
+\fancyfoot[C]{\small\thepage}
+\newcommand{\chfoot}{}
+\fancyfoot[L]{\scriptsize\mingfont\color{black!55}電子學　電神專用講義}
+\fancyfoot[R]{\scriptsize\mingfont\color{black!55}\chfoot　\edition}
+\setlist{nosep,leftmargin=1.6em}
+
+% ---------- 顏色 ----------
+\definecolor{mark}{RGB}{255,236,120}   % 螢光筆
+\definecolor{hblue}{RGB}{20,70,200}    % 教用版手寫：藍
+\definecolor{horange}{RGB}{230,120,0}  % 橘
+\definecolor{hred}{RGB}{205,30,30}     % 紅
+\definecolor{hgreen}{RGB}{20,140,60}   % 綠
+\definecolor{tipbg}{RGB}{238,246,255}
+
+% ---------- 單位 ----------
+\newcommand{\kO}{\,\mathrm{k}\Omega}
+\newcommand{\MO}{\,\mathrm{M}\Omega}
+\newcommand{\Om}{\,\Omega}
+\newcommand{\mA}{\,\mathrm{mA}}
+\newcommand{\uA}{\,\mu\mathrm{A}}
+\newcommand{\V}{\,\mathrm{V}}
+\newcommand{\sat}{\mathrm{(sat)}}
+\newcommand{\pll}{\,/\!/\,}
+
+% ---------- 重點外框 ----------
+\newtcolorbox{zdbox}{enhanced,breakable,sharp corners,colback=white,colframe=black,
+  boxrule=0.7pt,left=7pt,right=7pt,top=6pt,bottom=7pt,before skip=6pt,after skip=8pt}
+\newcommand{\chaptitle}[1]{\begin{center}{\Large\bfseries #1}\\[5pt]
+  {\small 國立中央大學　光電碩士　吳秉軒　製}\\[1pt]
+  {\footnotesize\mingfont 參考文獻：大考中心題目、劉明彰《絕殺電子學》、林昀《電子學》}\end{center}\vspace{-2pt}}
+\newcommand{\zd}[1]{{\large\bfseries #1}\par\vspace{2pt}}
+\newcommand{\subh}[1]{\par\vspace{5pt}{\bfseries #1}\par}
+\newcommand{\subsubh}[1]{\par\vspace{2pt}{\bfseries #1}\par}
+% ---------- 圖標詳解（和模考詳解同款：紅圈步驟＋標電流的電路圖）----------
+\tikzset{stgs/.style={circle,fill=hred,text=white,inner sep=0.6pt,minimum size=10.5pt,font=\rmfamily\bfseries\scriptsize}}
+\newcommand{\stg}[1]{\tikz[baseline=(stgc.base)]\node[stgs](stgc){#1};\hspace{2pt}}
+\newcommand{\stn}[2]{\node[stgs] at #2 {#1};}
+% 紅色電流箭頭：\cur[標籤位置]{起點}{終點}{標籤}
+\newcommand{\cur}[4][above]{\draw[hred,line width=0.9pt,-{Stealth[length=5pt]}] #2 -- #3 node[midway,#1,font=\footnotesize,inner sep=4pt]{#4};}
+% 以元件中心為準的電流箭頭（向右／向左／向下／向上），第一個參數是位移
+\newcommand{\curR}[3][(0,-0.3)]{\draw[hred,line width=0.9pt,-{Stealth[length=5pt]}] ($#2+#1+(-0.5,0)$) -- ($#2+#1+(0,0)$) node[right,font=\footnotesize,inner sep=2pt]{#3};}
+\newcommand{\curL}[3][(0,-0.3)]{\draw[hred,line width=0.9pt,-{Stealth[length=5pt]}] ($#2+#1+(0,0)$) node[right,font=\footnotesize,inner sep=2pt]{#3} -- ($#2+#1+(-0.5,0)$);}
+\newcommand{\curD}[3][(0.38,0)]{\cur[right]{($#2+#1+(0,0.38)$)}{($#2+#1+(0,-0.38)$)}{#3}}
+\newcommand{\curU}[3][(0.38,0)]{\cur[right]{($#2+#1+(0,-0.38)$)}{($#2+#1+(0,0.38)$)}{#3}}
+% 路徑螢光、紅叉、紅字／藍字標註、橘色虛線框
+\newcommand{\hlp}[2][horange]{\draw[#1,opacity=0.33,line width=4.5pt,line cap=round,line join=round] #2;}
+\newcommand{\xout}[1]{\draw[hred,line width=1.1pt] ($#1+(-0.17,-0.17)$) -- ($#1+(0.17,0.17)$) ($#1+(-0.17,0.17)$) -- ($#1+(0.17,-0.17)$);}
+\newcommand{\vl}[3][right]{\node[#1,text=hred,font=\footnotesize,inner sep=2pt] at #2 {#3};}
+\newcommand{\bl}[3][right]{\node[#1,text=hblue,font=\footnotesize,inner sep=2pt] at #2 {#3};}
+\newcommand{\dbox}[2]{\draw[horange,dashed,rounded corners=3pt,line width=0.8pt] #1 rectangle #2;}
+% 小波形（畫在電路圖旁邊）：方波、三角波（先上／先下）、弦波、尖脈波；參數是左端中心點
+\newcommand{\wvsq}[2][hred]{\draw[#1,line width=0.8pt,shift={#2}] (0,0.25)--(0.3,0.25)--(0.3,-0.25)--(0.6,-0.25)--(0.6,0.25)--(0.9,0.25)--(0.9,-0.25)--(1.2,-0.25);}
+\newcommand{\wvsqd}[2][hred]{\draw[#1,line width=0.8pt,shift={#2}] (0,-0.25)--(0.3,-0.25)--(0.3,0.25)--(0.6,0.25)--(0.6,-0.25)--(0.9,-0.25)--(0.9,0.25)--(1.2,0.25);}
+\newcommand{\wvtri}[2][hred]{\draw[#1,line width=0.8pt,shift={#2}] (0,-0.25)--(0.3,0.25)--(0.6,-0.25)--(0.9,0.25)--(1.2,-0.25);}
+\newcommand{\wvtrd}[2][hred]{\draw[#1,line width=0.8pt,shift={#2}] (0,0.25)--(0.3,-0.25)--(0.6,0.25)--(0.9,-0.25)--(1.2,0.25);}
+\newcommand{\wvsin}[2][hred]{\draw[#1,line width=0.8pt,shift={#2},domain=0:1.2,samples=40,smooth] plot (\x,{0.25*sin(\x*600)});}
+\newcommand{\wvspk}[2][hred]{\draw[#1,line width=0.8pt,shift={#2}] (0,0)--(0.3,0)--(0.3,0.3)--(0.36,0)--(0.6,0)--(0.6,-0.3)--(0.66,0)--(0.9,0)--(0.9,0.3)--(0.96,0)--(1.2,0);}
+% 觀念框、左步驟右圖、選答案
+\newcommand{\guan}[1]{\global\tightwktrue \par\noindent{\setlength{\fboxsep}{4pt}\setlength{\fboxrule}{0.7pt}\fcolorbox{horange}{white}{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{{\color{horange}\bfseries 觀念：}#1}}}\par\vspace{3pt}}
+\newcommand{\solfig}[3][0.42]{\par\noindent\begin{minipage}[t]{\dimexpr\linewidth-#1\linewidth-8pt\relax}\setlength{\parskip}{3pt}#2\end{minipage}\hfill\begin{minipage}[t]{#1\linewidth}\vspace{2pt}\centering\normalfont\color{black}#3\end{minipage}\par}
+% 全寬的標註圖（兩級電路或大圖）：\fwfig{縮放}{\figXA[{標註}]}，上下留白比 center 環境小
+\newcommand{\fwfig}[2]{\par\vspace{2pt}\noindent\hfil{\normalfont\color{black}\scalebox{#1}{#2}}\hfil\par\vspace{1pt}}
+\newcommand{\xuan}[1]{\par\vspace{1pt}{\hfill\color{hred}$\Rightarrow$\ 選 #1}\par}
+\providecommand{\tuidao}[1]{\par\vspace{4pt}{\bfseries 〔推導〕#1}\par\nopagebreak}
+\newcommand{\mk}[1]{\begingroup\setlength{\fboxsep}{1.5pt}\colorbox{mark}{#1}\endgroup}
+\newcommand{\fm}[1]{\begingroup\setlength{\fboxsep}{5pt}\fbox{$\displaystyle #1$}\endgroup}
+\newcommand{\bu}[1]{\textbf{\underline{#1}}}
+\newcommand{\bucha}{\iftutor{\normalfont\hand\ （筆記沒有，照課綱補的）}\fi}
+\newcommand{\term}[1]{「\bu{#1}」}
+\newenvironment{nar}{\setlength{\parindent}{2em}}{\par}
+
+% ---------- 例題／類題 ----------
+\newcounter{ex}
+\newcommand{\topic}[1]{\par\vspace{6pt}{\footnotesize\mingfont ・#1}\par\nopagebreak\vspace{-1pt}}
+\newcommand{\src}[1]{{\unskip\nobreak\hfil\penalty50\hskip1em\hbox{}\nobreak\hfil{\normalfont\footnotesize\mingfont［#1］}\parfillskip=0pt \finalhyphendemerits=0 \par}}
+\makeatletter
+\newenvironment{exq}{\refstepcounter{ex}\par\bfseries\def\q@head{例\theex.\ }\@ifnextchar\qfig{\q@withfig}{\q@head}}{\par}
+\newenvironment{leiq}{\par\mingfont\small\def\q@head{類題.\ }\@ifnextchar\qfig{\q@withfig}{\q@head}}{\par}
+\def\q@withfig\qfig{\@ifnextchar[{\q@withfig@i}{\q@withfig@i[0.36]}}
+\long\def\q@withfig@i[#1]#2#3{\qfig[#1]{\q@head #2}{#3}}
+\makeatother
+\newcommand{\ans}[1]{\par\vspace{1pt}{\mingfont\small 答：#1}\par}
+\newcommand{\opts}[4]{\par\hspace*{1.2em}(A)\,#1\quad (B)\,#2\quad (C)\,#3\quad (D)\,#4}
+\newcommand{\optsv}[4]{\par\hspace*{1.2em}(A)\,#1\par\hspace*{1.2em}(B)\,#2\par\hspace*{1.2em}(C)\,#3\par\hspace*{1.2em}(D)\,#4}
+\newcommand{\optsii}[4]{\par\hspace*{1.2em}\makebox[0.46\linewidth][l]{(A)\,#1}(B)\,#2\par\hspace*{1.2em}\makebox[0.46\linewidth][l]{(C)\,#3}(D)\,#4}
+% 題目＋右側電路圖
+\newcommand{\qfig}[3][0.36]{\leavevmode\noindent
+  \begin{minipage}[t]{\dimexpr\linewidth-#1\linewidth-6pt\relax}\setlength{\parskip}{3pt}#2\end{minipage}\hfill
+  \begin{minipage}[t]{#1\linewidth}\vspace{0pt}\centering #3\end{minipage}\par}
+
+% ---------- 教用版／學生版 ----------
+\newif\iftutor
+% 手寫風（教用版）
+\newcommand{\hand}{\handcjk\color{hblue}\small\linespread{1.25}\selectfont}
+\newcommand{\ho}[1]{{\color{horange}#1}}
+\newcommand{\hr}[1]{{\color{hred}#1}}
+\newcommand{\hg}[1]{{\color{hgreen}#1}}
+\newcommand{\hop}[2]{\xrightarrow[\text{\scriptsize #2}]{\;#1\;}}
+\newcommand{\nd}[2]{\text{#1}\,(#2)}
+\newcommand{\st}[1]{\textbf{Step\,#1}\ }
+% 作答區：學生版留白、教用版印出手寫風詳解；高度取 max(指定高度, 詳解自然高度)，兩版每個方塊等高 → 分頁完全一致
+\newsavebox{\wkbox}\newlength{\wkht}
+\newif\iftightwk
+\newcommand{\work}[2]{\par\global\tightwkfalse
+  \sbox\wkbox{\begin{minipage}[b]{\linewidth}\hand\setlength{\parskip}{2pt}#2\end{minipage}}%
+  \setlength{\wkht}{\dimexpr\ht\wkbox+\dp\wkbox\relax}%
+  \iftightwk\setlength{\wkht}{\dimexpr\wkht+0.3cm\relax}% 圖標詳解本身已經很高，學生版留同樣高度就夠
+  \else\ifdim\wkht<3cm\relax\setlength{\wkht}{\dimexpr\wkht+0.8cm\relax}\else\setlength{\wkht}{1.28\wkht}\fi\fi
+  \ifdim\wkht<#1\relax\setlength{\wkht}{#1}\fi
+  \noindent\begin{minipage}[t][\wkht][t]{\linewidth}\iftutor\hand\setlength{\parskip}{2pt}#2\else\mbox{}\fi\end{minipage}\par}
+\newsavebox{\qbbox}
+\newenvironment{qblock}{\par\begin{lrbox}{\qbbox}\begin{minipage}{\linewidth}\setlength{\parskip}{3pt}}{\end{minipage}\end{lrbox}%
+  \typeout{QBLOCK \the\dimexpr\ht\qbbox+\dp\qbbox\relax\space on page \thepage}\noindent\usebox\qbbox\par\vspace{7pt}}
+% 上課提醒：教用版印藍色手寫字；學生版留同高度的空白，兩版分頁一致
+\newsavebox{\tipbox}\newlength{\tipht}
+\newcommand{\tipinner}[1]{\hand\setlength{\parskip}{2pt}{\bfseries 上課提醒：}#1}
+\newcommand{\tip}[1]{\par\vspace{5pt}
+  \sbox\tipbox{\begin{minipage}[b]{\linewidth}\tipinner{#1}\end{minipage}}%
+  \setlength{\tipht}{\dimexpr\ht\tipbox+\dp\tipbox\relax}%
+  \noindent\iftutor\usebox\tipbox\else\vrule width0pt height\ht\tipbox depth\dp\tipbox\fi% 學生版的空白和教用版的方塊高度、深度都一樣，分頁才會完全一致
+  \par\vspace{5pt}}
+% 只在教用版出現（不影響阿拉伯數字頁碼者放在前置頁）
+\newcommand{\tutoronly}[1]{\iftutor #1\fi}
